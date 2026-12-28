@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Lys joyeux</title>
+<meta name="claude:search" content="Le Lys joyeux, journal illustré du Royaume de Ruthvénie, présenté comme un magazine rétro. On y lit les nouvelles du Royaume, on saute d'une rubrique à l'autre et on peut passer en édition du soir.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,100,1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&family=Jost:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Magazine imprimé à plusieurs encres : une couleur par rubrique, soleil de une, ombres décalées */
+:root{color-scheme:light;--fond:#e8e6da;--feuille:#f7f5ea;--encre:#17291f;--doux:#56655b;--vert:#1f6b45;--or:#e9a92b;--rouge:#c4472d;--bleu:#2c4a9a;--prune:#8a3566;
+--titre:'Fraunces',Georgia,serif;--texte:'Source Serif 4',Georgia,serif;--ui:'Jost','Century Gothic',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--fond:#0f1a15;--feuille:#17251e;--encre:#eee9d6;--doux:#a9b5a9;--vert:#6cc596;--or:#f0ba4a;--rouge:#f0856a;--bleu:#94aef2;--prune:#e292c0}}
+:root[data-theme="dark"]{color-scheme:dark;--fond:#0f1a15;--feuille:#17251e;--encre:#eee9d6;--doux:#a9b5a9;--vert:#6cc596;--or:#f0ba4a;--rouge:#f0856a;--bleu:#94aef2;--prune:#e292c0}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");color:var(--encre);font:1.1rem/1.65 var(--texte)}
+a{color:var(--c,var(--vert));text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+h1,h2,h3{font-family:var(--titre);font-variation-settings:'SOFT' 100,'WONK' 1;text-wrap:balance}
+p{margin:0 0 1em}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.barre{position:sticky;top:0;z-index:5;background:var(--feuille);border-bottom:2px solid var(--encre)}
+.barre-in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;padding:8px 16px}
+.marque{font:900 1.15rem var(--titre);color:var(--encre);text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;padding:4px 2px}
+nav a,.soir{font:600 .9rem var(--ui);color:var(--encre);text-decoration:none;white-space:nowrap;border:2px solid var(--c,var(--encre));border-radius:99px;padding:3px 12px;background:transparent}
+nav a[aria-current="true"],nav a:hover{background:var(--c);color:var(--feuille)}
+.soir{cursor:pointer}
+.jauge{height:4px;background:var(--or);width:0}
+@media (max-width:620px){.marque{display:none}}
+</style>
+<header class="barre">
+<div class="barre-in">
+<a class="marque" href="#une">⚜ Le Lys joyeux</a>
+<nav aria-label="Rubriques">
+<a href="#conseil" style="--c:var(--rouge)">Le Conseil</a>
+<a href="#naars" style="--c:var(--or)">Naars d'Or</a>
+<a href="#culture" style="--c:var(--bleu)">Culture</a>
+<a href="#genetique" style="--c:var(--prune)">Génétique</a>
+<a href="#capitale" style="--c:var(--vert)">Ruthvenville</a>
+</nav>
+<button class="soir" id="soir" type="button">Édition du soir</button>
+</div>
+<div class="jauge" id="jauge"></div>
+</header>
+
+<style>
+main{max-width:1100px;margin:auto;padding:0 16px 40px}
+.une{position:relative;isolation:isolate;overflow:hidden;text-align:center;color:#fff6dc;background:radial-gradient(circle at 50% 30%,#1e5a40,#0b2118 70%);padding:56px 16px 48px;min-height:min(78vh,720px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rayons{position:absolute;z-index:-2;width:220vmax;height:220vmax;left:50%;top:38%;translate:-50% -50%;background:repeating-conic-gradient(rgba(240,186,74,.13) 0 5deg,transparent 5deg 15deg);-webkit-mask-image:radial-gradient(closest-side,#000,transparent 65%);mask-image:radial-gradient(closest-side,#000,transparent 65%);animation:tourne 90s linear infinite}
+#petales{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.medaillon{position:relative;display:grid;place-items:center;padding:28px;animation:surgit 1s cubic-bezier(.2,1.5,.4,1) both}
+.medaillon::before{content:"";position:absolute;inset:-6%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,248,224,.95) 45%,rgba(240,186,74,.45) 70%,transparent);animation:souffle 4s ease-in-out infinite}
+.logo{display:block;max-width:min(260px,62vw);max-height:260px;height:auto;animation:flotte 6s ease-in-out infinite}
+.lys{display:block;font-size:7rem;line-height:1.3;width:1.6em;color:#1f6b45;animation:flotte 6s ease-in-out infinite}
+h1{font-weight:900;font-size:clamp(3rem,11vw,7.5rem);line-height:1.05;margin:.2em 0 .1em;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+h1 .mot{display:inline-block;white-space:nowrap}
+h1 .l{display:inline-block;background:linear-gradient(100deg,#f0ba4a 35%,#fffbe8 50%,#f0ba4a 65%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lettre .7s cubic-bezier(.2,1.6,.4,1) both,reflet 5s linear infinite;animation-delay:calc(var(--i)*60ms + .25s),calc(var(--i)*90ms + 1.5s)}
+.sous{font:600 1.05rem var(--ui);margin:0;animation:monte .8s 1.2s both}
+.descendre{margin-top:28px;font:600 .95rem var(--ui);color:#fff6dc;border:2px solid #f0ba4a;border-radius:99px;padding:8px 22px;text-decoration:none;animation:monte .8s 1.5s both;transition:background .25s,color .25s}
+.descendre:hover{background:#f0ba4a;color:#0b2118}
+.fil{overflow:hidden;background:#f0ba4a;color:#17291f;border-block:2px solid #17291f;font:600 1rem var(--ui);white-space:nowrap;margin-bottom:36px}
+.fil div{display:inline-flex;animation:defile 40s linear infinite}
+.fil:hover div{animation-play-state:paused}
+.fil span{padding:9px 0}
+.fil span::after{content:"⚜";margin:0 22px}
+</style>
+<section class="une" id="une">
+<div class="rayons" aria-hidden="true"></div>
+<canvas id="petales" aria-hidden="true"></canvas>
+<div class="medaillon"><img class="logo" src="https://azup.fr/i/g4J7AcF8InR7omyn.png" alt="Logo du Lys joyeux"></div>
+<h1>Le Lys joyeux</h1>
+<p class="sous">Les nouvelles du Royaume de Ruthvénie, édition de décembre</p>
+<a class="descendre" href="#sommaire">Lire le journal</a>
+</section>
+<div class="fil" aria-hidden="true"><div></div></div>
+<main>
+<style>
+article{--c:var(--vert);background:var(--feuille);border:2px solid var(--encre);border-radius:14px;box-shadow:8px 8px 0 var(--c);margin:0 0 40px;scroll-margin-top:72px;overflow:clip}
+figure{margin:0;border-bottom:2px solid var(--encre);background:color-mix(in srgb,var(--c) 18%,var(--feuille))}
+figure img{display:block;width:100%;height:auto;filter:sepia(.22) contrast(1.03);transition:filter .3s}
+figure img:hover{filter:none}
+.vide{display:grid;place-content:center;min-height:170px;text-align:center;font:600 1rem var(--ui);color:var(--encre);padding:16px}
+.corps{padding:clamp(18px,4vw,40px)}
+h2{font-weight:900;font-size:clamp(1.9rem,4.6vw,3.2rem);line-height:1.08;margin:0 0 .15em}
+.temps{font:500 .9rem var(--ui);color:var(--doux);border-bottom:3px double var(--c);padding-bottom:12px;margin-bottom:22px}
+.grille{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:36px;align-items:start}
+.texte{max-width:66ch}
+.lettrine::first-letter{float:left;font:900 3.6em/.82 var(--titre);color:var(--c);padding:5px 9px 0 0}
+h3{font-size:1.55rem;line-height:1.2;margin:1.4em 0 .5em;color:var(--c)}
+aside{position:sticky;top:76px;background:color-mix(in srgb,var(--c) 13%,var(--feuille));border-top:4px solid var(--c);padding:14px 18px}
+aside h4{font:700 1.15rem var(--titre);margin:0 0 6px}
+aside ul{list-style:none;margin:0;padding:0;font-style:italic;font-size:1rem;line-height:1.45}
+aside li{padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+aside li:last-child{border:0}
+@media (max-width:820px){.grille{grid-template-columns:1fr;gap:12px}aside{position:static}}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 32px;align-items:start}
+.duo .grille{grid-template-columns:1fr;gap:12px}
+.duo aside{position:static}
+</style>
+
+<article id="conseil" style="--c:var(--rouge)">
+<figure><img src="https://azup.fr/i/QxNgbek6PfePfbmY.webp" alt="L'affaire du Conseil"></figure>
+<div class="corps">
+<h2>Mais qui se cache derrière le Conseil ?</h2>
+<div class="temps">L'affaire du moment</div>
+<div class="grille">
+<div class="texte">
+<p class="lettrine">Le mystère s'épaissit au sein de notre Royaume ! <a class="cit" href="http://www.kraland.org/communaute/membres/thalassa-2-82747" target="_blank" rel="noopener">Thalassa</a>, à la tête du ministère de la Justice et des services secrets, mène actuellement une enquête pour le moins intrigante.</p>
+<p>Au cœur de leurs recherches : <a href="http://www.kraland.org/forum/sujet/le-conseil-le-temps-de-l-expression-335686-1"><b>le Conseil</b></a>, une mystérieuse organisation responsable de plusieurs attentats et pièges visant notre bien-aimé Roi.</p>
+<p>Mais qui se cache derrière cette organisation ? Qui est donc cette mystérieuse personne souhaitant faire bouger les choses au Royaume ? Si son objectif semble être de provoquer le changement, ses revendications paraissent quelque peu éclipsées par ses actes hostiles.</p>
+</div>
+<aside><h4>Les questions qui restent</h4><ul><li>Le Murmure sera-t-il découvert ?</li><li>Le Royaume va-t-il enfin bouger ?</li><li>Le Roi sera-t-il renversé ?</li><li><a class="cit" href="http://www.kraland.org/communaute/membres/thalassa-2-82747" target="_blank" rel="noopener">Thalassa</a> réussira-t-elle à résoudre cette affaire ?</li></ul></aside>
+</div>
+</div>
+</article>
+
+<div class="duo">
+<article id="naars" style="--c:var(--or)">
+<figure><img src="https://azup.fr/i/bfAEw1yuKFFepDAy.webp" alt="Les Naars d'Or"></figure>
+<div class="corps">
+<h2>Un Ruthvénien récompensé aux Naars d'Or !</h2>
+<div class="temps">Distinctions</div>
+<p>C'est une immense fierté pour notre Royaume ! À l'occasion <a href="http://www.kraland.org/forum/sujet/les-naar-d-or-dimanche-27-decembre-a-structural-335710-1" style="--c:var(--encre)">des Naars d'Or</a>, prestigieux événement ayant rassemblé près de la moitié du Cybermonde, un Ruthvénien s'est particulièrement illustré.</p>
+<p><b><a class="cit" href="http://www.kraland.org/communaute/membres/malcom-ravenloft-2-82520" target="_blank" rel="noopener">Malcom Ravenloft</a></b> a remporté le trophée de <b>la meilleure table du Cybermonde</b> grâce à son établissement : <b>Le Bistro du Miaou !</b></p>
+<p>Ce prix, présenté par <a class="cit" href="http://www.kraland.org/communaute/membres/ivictus-2-81871" target="_blank" rel="noopener">Ivictus</a>, vient récompenser le talent de notre restaurateur, mais également faire rayonner le savoir-faire ruthvénien bien au-delà de nos frontières.</p>
+<p>Une belle reconnaissance pour cet établissement qui semble avoir conquis les papilles du Cybermonde !</p>
+</div>
+</article>
+
+<article id="culture" style="--c:var(--bleu)">
+<figure><img src="https://azup.fr/i/NfGHL0UaoIeqg2Yx.webp" alt="La culture au Royaume"></figure>
+<div class="corps">
+<h2>Le Royaume, futur phare culturel du Cybermonde ?</h2>
+<div class="temps">Arts et lettres</div>
+<div class="grille">
+<div class="texte">
+<p>L'art semble avoir le vent en poupe au sein de notre Royaume !</p>
+<p>Par la volonté de Sa Majesté, le <a class="cit" href="http://www.kraland.org/communaute/membres/jane-eyre-yenaffaire-de-voo-2-82902" target="_blank" rel="noopener" title="Jane Eyre Yenaffaire de Voo, ministre des Arts">ministère des Arts, de la Culture et du Travail</a> souhaite embellir nos provinces en multipliant <a href="http://www.kraland.org/forum/sujet/mecenes-choreges-et-parrains-la-culture-a-besoin-de-vous-335701-1">la construction de statues</a>. Pour mener à bien cette ambition, le ministère fait appel à la générosité des Ruthvéniens : matériaux, fonds et main-d'œuvre sont les bienvenus !</p>
+<p>Du côté de Lantenac-du-Lac, <b><a class="cit" href="http://www.kraland.org/communaute/membres/mAlisende-de-clairval-2-82806" target="_blank" rel="noopener">Mélisende de Clairval</a></b> a ouvert les portes du <a href="http://www.kraland.org/forum/sujet/l-art-a-la-lantenacienne-335531-1"><b>Musée de l'Élégance</b></a>, grâce au soutien de plusieurs généreux mécènes.</p>
+<p>Autrefois désespérément vide, le musée accueille désormais plusieurs œuvres d'art. Sa conservatrice ne compte cependant pas s'arrêter en si bon chemin : expositions thématiques et échanges avec d'autres musées sont envisagés, notamment grâce à l'acquisition d'un établissement en Mystisie.</p>
+<p>De quoi offrir de belles perspectives culturelles à notre Royaume et permettre aux Ruthvéniens de découvrir de nouveaux horizons artistiques.</p>
+</div>
+<aside><h4>Les questions qui restent</h4><ul><li>Le Royaume deviendra-t-il la capitale culturelle du Cybermonde ?</li><li>Les mécènes répondront-ils présents ?</li></ul></aside>
+</div>
+</div>
+</article>
+</div>
+
+<article id="genetique" style="--c:var(--prune)">
+<figure><img src="https://azup.fr/i/tVJlKsnd14SRtGXl.png" alt="La révolution génétique"></figure>
+<div class="corps">
+<h2>La Ruthvénie fait sa révolution génétique !</h2>
+<div class="temps">Science et noblesse</div>
+<div class="grille">
+<div class="texte">
+<p class="lettrine">Entre traditions et modernité, notre Royaume prend un tournant inattendu ! La duchesse <b><a class="cit" href="http://www.kraland.org/communaute/membres/keera-r-2-82749" target="_blank" rel="noopener">Keera</a></b> a proclamé la création du premier <a href="http://www.kraland.org/forum/sujet/proclamation-du-cyberduche-mutant-de-ruthvenie-335691-1"><b>Cyberduché Mutant du Cybermonde</b></a>, où mutants et cyborgs seront considérés comme des nobles.</p>
+<p>Soutenue par notre Roi <a class="cit" href="http://www.kraland.org/communaute/membres/bohA-d-umont-2-82365" target="_blank" rel="noopener">Bohé d'Umont</a>, cette initiative suscite déjà l'intérêt de la Mystisie, de la Plaine Irradiée et de plusieurs organisations scientifiques. Elle ne fait toutefois pas l'unanimité : <a class="cit" href="http://www.kraland.org/communaute/membres/uther-de-la-valette-2-82728" target="_blank" rel="noopener">Uther de la Valette</a> dénonce une hérésie, <a class="cit" href="http://www.kraland.org/communaute/membres/mAlisende-de-clairval-2-82806" target="_blank" rel="noopener">Mélisende de Clairval</a> s'inquiète des risques et <a class="cit" href="http://www.kraland.org/communaute/membres/thalassa-2-82747" target="_blank" rel="noopener">Thalassa</a> y voit l'occasion de faire émerger une nouvelle théocratie !</p>
+<h3>Une nouvelle génération de soldats ?</h3>
+<p><b><a class="cit" href="http://www.kraland.org/communaute/membres/malcom-ravenloft-2-82520" target="_blank" rel="noopener">Malcom Ravenloft</a></b>, désormais Capitaine de la Genèse, annonce une <a href="http://www.kraland.org/forum/sujet/cyber-mutant-un-nouvel-age-335731-1">modernisation de l'armée ruthvénienne</a> grâce aux mutations génétiques et aux implants cybernétiques.</p>
+<p>Les débats s'étendent jusqu'à l'agriculture et à la Voie du Miaou ! Entre chevaliers, insectes, chats, cyborgs et brebis mutantes, difficile d'imaginer la Ruthvénie de demain !</p>
+</div>
+<aside><h4>Les questions qui restent</h4><ul><li>La noblesse devra-t-elle désormais porter des antennes ?</li><li>Les soldats de la Genèse révolutionneront-ils notre armée ?</li><li>Deux bras seront-ils bientôt considérés comme un handicap ?</li></ul></aside>
+</div>
+</div>
+</article>
+
+<style>
+.idees{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin:0 0 1.2em}
+.idees div{border:2px solid var(--c);border-radius:90px 90px 8px 8px;padding:30px 14px 14px;text-align:center;font-size:1rem;line-height:1.45}
+.idees b{display:block;font:700 1.15rem/1.2 var(--titre);color:var(--c);margin-bottom:6px}
+</style>
+<article id="capitale" style="--c:var(--vert)">
+<figure><img src="https://azup.fr/i/y1QJdrerYIQ4ENhD.webp" alt="Ruthvenville"></figure>
+<div class="corps">
+<h2>Ruthvenville s'apprête à faire peau neuve !</h2>
+<div class="temps">La vie de la capitale</div>
+<div class="grille">
+<div class="texte">
+<p class="lettrine">Le comte <b><a class="cit" href="http://www.kraland.org/communaute/membres/aelin-chantargent-2-82135" target="_blank" rel="noopener">Aelin Chantargent</a></b> consulte la population afin de <a href="http://www.kraland.org/forum/sujet/consultation-citoyenne-ruthvenville-organisation-urbaine-335713-1">réorganiser Ruthvenville</a>. Au programme : suppression du puits de pétrole, optimisation des ressources, réaménagement des infrastructures et valorisation du patrimoine.</p>
+<p>Les idées ne manquent pas !</p>
+<div class="idees">
+<div><b>La duchesse <a class="cit" href="http://www.kraland.org/communaute/membres/keera-r-2-82749" target="_blank" rel="noopener">Keera</a></b>souhaite moderniser la capitale avec des plaques métalliques inspirées de Géofront.</div>
+<div><b><a class="cit" href="http://www.kraland.org/communaute/membres/malcom-ravenloft-2-82520" target="_blank" rel="noopener">Malcom Ravenloft</a></b>ambitionne d'en faire un fleuron de la recherche cybernétique et génétique.</div>
+<div><b><a class="cit" href="http://www.kraland.org/communaute/membres/alice-ravenloft-2-82435" target="_blank" rel="noopener">Alice Ravenloft</a></b>propose de réunir les habitants autour de la TechnoChope et de renommer l'embarcadère en hommage à Wenceslas von Altheim-Blatnoï.</div>
+</div>
+<h3>Une capitale à la hauteur de Sa Majesté !</h3>
+<p>Alors que le <a class="cit" href="http://www.kraland.org/communaute/membres/jane-eyre-yenaffaire-de-voo-2-82902" target="_blank" rel="noopener" title="Jane Eyre Yenaffaire de Voo, ministre des Arts">ministère de la Culture</a> soutient la création de monuments, notre bien-aimé Roi <a class="cit" href="http://www.kraland.org/communaute/membres/bohA-d-umont-2-82365" target="_blank" rel="noopener">Bohé d'Umont</a> suggère, en toute modestie, <b>une statue imposante à sa propre effigie !</b> <a class="cit" href="http://www.kraland.org/communaute/membres/fulbert-de-la-bretelle-2-82793" target="_blank" rel="noopener">Fulbert de la Bretelle</a> semble déjà prêt à lui donner vie.</p>
+<p>Sa Majesté tient néanmoins à préserver les auberges, lieux de liberté et de refuge pour nos bardes itinérants. Reste à trouver un architecte à la hauteur de ces ambitions !</p>
+</div>
+<aside><h4>Les questions qui restent</h4><ul><li>Ruthvenville deviendra-t-elle la capitale du progrès ?</li><li>La TechnoChope sera-t-elle le cœur de la vie ruthvénienne ?</li><li>La statue du Roi sera-t-elle suffisamment grande pour satisfaire Sa Majesté ?</li></ul></aside>
+</div>
+</div>
+</article>
+
+<style>
+footer{background:var(--encre);color:var(--feuille);border-radius:14px 14px 220px 220px;text-align:center;padding:32px 24px 56px}
+footer h2{font-size:clamp(1.6rem,4vw,2.4rem);color:var(--or)}
+footer p{max-width:56ch;margin:0 auto 1em}
+footer a{color:var(--feuille);font:600 1rem var(--ui)}
+</style>
+<footer>
+<p><b>Ainsi s'achève cette nouvelle édition de votre journal !</b></p>
+<h2>Un petit don pour une grande plume</h2>
+<p>Derrière chaque article se cachent une plume, quelques gouttes d'encre et de précieuses heures de travail. Si vous appréciez notre journal et souhaitez le voir perdurer, sachez que vos dons sont naturellement les bienvenus, aussi modestes soient-ils !</p>
+<p><i>Merci à nos fidèles lecteurs et à très bientôt pour de nouvelles aventures ruthvéniennes !</i></p>
+<a href="#une">Revenir à la une</a>
+</footer>
+</main>
+
+<script>
+// Image indisponible : ca
